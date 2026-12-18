@@ -17,11 +17,11 @@ async function createBarrelRollGif(inputPath: string, outputPath: string, option
     const canvas = createCanvas(size, size);
     const ctx = canvas.getContext('2d');
 
-    const encoder = new GIFEncoder(size, size)
-        .setDelay(options.delayMs)
-        .setRepeat(0)
-        .setQuality(10)
-        .setTransparent(0x00000000);
+    const encoder = new GIFEncoder(size, size);
+    encoder.setDelay(options.delayMs);
+    encoder.setRepeat(0);
+    encoder.setQuality(10);
+    encoder.setTransparent(0x00000000);
     
     const writeStream = fs.createWriteStream(outputPath);
     encoder.createReadStream().pipe(writeStream);
@@ -94,7 +94,7 @@ const app = new App({
         const outputDir = path.join(import.meta.dirname, 'output');
         fs.mkdirSync(outputDir, { recursive: true });
 
-        const outputPath = path.join(outputDir, `${command.user_id}.gif`);
+        const outputPath = path.join(outputDir, `${command.user_id}-${Date.now()}.gif`);
         await createBarrelRollGif(imageUrl, outputPath);
 
         await app.client.files.uploadV2({
