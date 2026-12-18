@@ -18,6 +18,20 @@ const app = new App({
         }
     });
 
+    app.event('app_mention', async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            if (event.text.toLowerCase().includes("ping")) {
+                await say(
+                    `<@${event.user}> pong`
+                );
+            } else if (event.text.toLowerCase().includes("67")) {
+                await say(
+                    `<@${event.user}> https://media.tenor.com/_i3CPf0XlJYAAAAM/nub-nub-cat.gif`
+                );
+            }
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!')
