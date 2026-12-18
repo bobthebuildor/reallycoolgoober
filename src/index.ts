@@ -101,7 +101,7 @@ const app = new App({
             channel_id: command.channel_id,
             file: fs.createReadStream(outputPath),
             filename: 'barrelroll.gif',
-            initial_comment: '<@${command.user_id}> AHHHHHHHHH'
+            initial_comment: `<@${command.user_id}> AHHHHHHHHH`
         });
 
         fs.unlink(outputPath, () => {});
